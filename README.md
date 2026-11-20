@@ -1,6 +1,6 @@
 # EX01 Developing a Simple Webserver
 
-# Date:
+# Date:20/11/2026
 # AIM:
 To develop a simple webserver to serve html pages and display the configuration details of laptop.
 
@@ -21,41 +21,96 @@ Serving the HTML pages.
 Testing the webserver.
 
 # PROGRAM:
-import platform
-import http.server
-import socketserver
-
-# Get laptop configuration details
-html_content = f"""
-<!DOCTYPE html>
+index.html
 <html>
-<head>
-    <title>Laptop Configuration</title>
-</head>
-<body>
-    <h1>Laptop Configuration Details</h1>
-    <p>Operating System: {platform.system()}</p>
-    <p>Processor: {platform.processor()}</p>
-    <p>Machine Architecture: {platform.machine()}</p>
-    <p>Python Version: {platform.python_version()}</p>
-</body>
+    <head>
+        <title>LAPTOP CONFIGURATION</title>
+    </head>
+    <body>
+        <h2>LAPTOP CONFIGURATION DETAILS</h2>
+        <table border="1">
+            <tr>
+                <th>DETAILS</th>
+                <th>CONFIGURATION</th>
+            </tr>
+            <tr>
+                <td>Operating System</td>
+                <td>Windows</td>
+            </tr>
+            <tr>
+                <td>Processor</td>
+                <td>Intel64 Family 6 Model 186 Stepping 2, GenuineIntel</td>
+            </tr>
+            <tr>
+                <td>Machine Architecture</td>
+                <td>AMD64</td>
+            </tr>
+            <tr>
+                <td>Python Version</td>
+                <td>3.14.7</td>
+            </tr>
+        </table>
+    </body>
+</html>
+
+server.py
+import platform
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+print("Laptop Configuration Details")
+
+os = platform.system()
+processor = platform.processor()
+machine = platform.machine()
+version = platform.python_version()
+
+html = """
+<html>
+    <head>
+        <title>LAPTOP CONFIGURATION</title>
+    </head>
+    <body>
+        <h2>LAPTOP CONFIGURATION DETAILS</h2>
+        <table border="1">
+            <tr>
+                <th>DETAILS</th>
+                <th>CONFIGURATION</th>
+            </tr>
+            <tr>
+                <td>Operating System</td>
+                <td>""" + os + """</td>
+            </tr>
+            <tr>
+                <td>Processor</td>
+                <td>""" + processor + """</td>
+            </tr>
+            <tr>
+                <td>Machine Architecture</td>
+                <td>""" + machine + """</td>
+            </tr>
+            <tr>
+                <td>Python Version</td>
+                <td>""" + version + """</td>
+            </tr>
+        </table>
+    </body>
 </html>
 """
 
-# Create HTML file
 with open("index.html", "w") as file:
-    file.write(html_content)
+    file.write(html)
 
-# Start webserver
-PORT = 8000
-Handler = http.server.SimpleHTTPRequestHandler
+server = HTTPServer(("localhost", 8000), SimpleHTTPRequestHandler)
 
-with socketserver.TCPServer(("", PORT), Handler) as server:
-    print("Server started at http://127.0.0.1:8000")
-    server.serve_forever()
+print("Server started at http://localhost:8000")
+
+server.serve_forever()
+
+
 
 # OUTPUT:
-<img width="1917" height="1078" alt="EX01_Output png" src="https://github.com/user-attachments/assets/5b82f7b3-936b-46e8-922d-f4a933f52d5d" />
+<img width="1916" height="1027" alt="Screenshot 2026-11-20 190127" src="https://github.com/user-attachments/assets/fc94824d-deb9-44a8-a897-84d318190157" />
+
 
 
 # RESULT:
