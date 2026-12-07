@@ -111,6 +111,7 @@ server.serve_forever()
 # OUTPUT:
 <img width="1916" height="1027" alt="Screenshot 2026-11-20 190127" src="https://github.com/user-attachments/assets/fc94824d-deb9-44a8-a897-84d318190157" />
 
+<img width="946" height="212" alt="Terminal" src="https://github.com/user-attachments/assets/a32434dc-34bf-434e-a61d-f45f4887d945" />
 
 
 # RESULT:
