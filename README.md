@@ -21,6 +21,7 @@ Serving the HTML pages.
 Testing the webserver.
 
 # PROGRAM:
+```
 index.html
 <html>
     <head>
@@ -105,7 +106,7 @@ server = HTTPServer(("localhost", 8000), SimpleHTTPRequestHandler)
 print("Server started at http://localhost:8000")
 
 server.serve_forever()
-
+```
 
 
 # OUTPUT:
